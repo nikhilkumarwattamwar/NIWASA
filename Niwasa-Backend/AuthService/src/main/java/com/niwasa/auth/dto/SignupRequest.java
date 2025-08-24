@@ -9,6 +9,7 @@ import lombok.*;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class SignupRequest {
 
     @NotBlank
@@ -23,4 +24,22 @@ public class SignupRequest {
 
     private UserRole role;
 
+    // Optional fields for RBAC
+    private String surname;
+    private String phone;
+    private String skype;
+    private String facebook;
+    private String linkedin;
+    private String website;
+    private String contactNote;
+
+    private String address;
+    private String address2;
+    private String city;
+    private String country;
+    private String zipCode;
+
+    private String note;
+    private Boolean secured;
+    private Integer gender; // can be 0/1/2 or null
 }
