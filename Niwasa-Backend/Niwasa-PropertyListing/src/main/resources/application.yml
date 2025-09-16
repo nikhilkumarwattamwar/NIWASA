@@ -1,0 +1,122 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: property-listing-service
+
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/niwasa_propertyinfo_db}
+    driver-class-name: org.postgresql.Driver
+    username: ${db-username}
+    password: ${db-password}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      pool-name: HikariCP
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          lob:
+            non_contextual_creation: true
+        connection:
+          characterEncoding: UTF-8
+        hbm2ddl:
+          auto: update
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 50MB
+      enabled: true
+
+  cloud:
+    discovery:
+      enabled: true
+
+  config:
+    import: optional:configserver:http://localhost:8888
+
+  security:
+    enabled: false
+    oauth2:
+      resourceserver:
+        jwt:
+          enabled: false
+
+  autoconfigure:
+    exclude:
+      - com.okta.spring.boot.oauth.OktaOAuth2ResourceServerAutoConfiguration
+
+aws:
+  secretsmanager:
+    db-secret-id: arn:aws:secretsmanager:ap-south-1:216728953895:secret:niwasa/propertylistingservice/db--xkHkn8
+    region: ap-south-1
+
+logging:
+  level:
+    root: INFO
+    com.niwasa: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: WARN
+    org.hibernate.type.descriptor.sql.BasicBinder: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/property-listing-service.log
+    max-size: 100MB
+    max-history: 30
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+  info:
+    env:
+      enabled: true
+
+feign:
+  client:
+    config:
+      default:
+        loggerLevel: basic
+        connectTimeout: 5000
+        readTimeout: 5000
+        retryer: com.netflix.feign.Retryer.Default
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: local
+
+  security:
+    enabled: false
+    oauth2:
+      resourceserver:
+        jwt:
+          enabled: false
+
+logging:
+  level:
+    root: INFO
+    com.niwasa: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: DEBUG
