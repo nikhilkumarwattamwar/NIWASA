@@ -9,12 +9,7 @@ import java.util.List;
 
 public interface PropertyImageService {
     List<Long> saveImages(Long propertyId, List<MultipartFile> images);
-    
-    // New method for handling base64 images from JSON requests
-    List<Long> saveBase64Images(Long propertyId, List<PropertyImageRequestDTO> imageRequests);
-    
-    void updateImages(Long propertyId, List<MultipartFile> newImages);
-    
+
     List<PropertyImageResponseDTO> getImagesForProperty(Long propertyId);
     
     PropertyImage getImageById(Long propertyId, Long imageId);

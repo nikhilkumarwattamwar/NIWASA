@@ -1,13 +1,17 @@
 package com.niwasa.propertylisting.service.impl;
 
-import com.niwasa.propertylisting.dto.*;
+import com.niwasa.propertylisting.dto.AvailabilityRequestDTO;
+import com.niwasa.propertylisting.dto.PropertyRequestDTO;
+import com.niwasa.propertylisting.dto.PropertyResponseDTO;
+import com.niwasa.propertylisting.dto.PropertyStatusUpdateDTO;
 import com.niwasa.propertylisting.entity.*;
 import com.niwasa.propertylisting.exception.InvalidInputException;
 import com.niwasa.propertylisting.exception.ResourceNotFoundException;
 import com.niwasa.propertylisting.mapper.PropertyMapper;
 import com.niwasa.propertylisting.repository.AmenityRepository;
 import com.niwasa.propertylisting.repository.PropertyRepository;
-import com.niwasa.propertylisting.service.*;
+import com.niwasa.propertylisting.service.AmenityService;
+import com.niwasa.propertylisting.service.PropertyService;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -29,6 +33,7 @@ public class PropertyServiceImpl implements PropertyService {
     private final PropertyRepository propertyRepository;
     private final PropertyMapper propertyMapper;
     private final AmenityRepository amenityRepository;
+    private final AmenityService amenityService;
 
 
     @Override
@@ -43,9 +48,8 @@ public class PropertyServiceImpl implements PropertyService {
             property.setHostId(hostId);
             property.setIsDeleted(false);
             property.setIsActive(true);
-            property.setStatus("Yes");
 
-            Set<Amenity> processedAmenities = new HashSet<>();
+           /* Set<Amenity> processedAmenities = new HashSet<>();
             if (requestDTO.getAmenities() != null) {
                 for (AmenityRequestDTO amenityDTO : requestDTO.getAmenities()) {
                     Amenity existing = amenityRepository.findByName(amenityDTO.getName()).orElse(null);
@@ -58,6 +62,51 @@ public class PropertyServiceImpl implements PropertyService {
                 }
             }
             property.setAmenities(processedAmenities);
+*/
+
+            Set<Amenity> processedAmenities = new HashSet<>();
+            Set<Long> amenityIds = requestDTO.getAmenityIDs();
+            log.info("Processing amenity IDs: {}", amenityIds);
+            
+            if (amenityIds != null && !amenityIds.isEmpty()) {
+                List<Amenity> foundAmenities = amenityRepository.findAllById(amenityIds);
+                log.info("Found {} amenities from database", foundAmenities.size());
+                
+                if (!foundAmenities.isEmpty()) {
+                    processedAmenities.addAll(foundAmenities);
+                    
+                    // Log warning for missing amenity IDs
+                    Set<Long> foundIds = foundAmenities.stream()
+                            .map(Amenity::getId)
+                            .collect(Collectors.toSet());
+                    Set<Long> missingIds = amenityIds.stream()
+                            .filter(id -> !foundIds.contains(id))
+                            .collect(Collectors.toSet());
+                    
+                    if (!missingIds.isEmpty()) {
+                        log.warn("Some amenity IDs not found during property creation: {}", missingIds);
+                    }
+                    
+                    log.info("Linked {} amenities to property: {}", processedAmenities.size(), 
+                            processedAmenities.stream().map(Amenity::getName).collect(Collectors.toList()));
+                } else {
+                    log.warn("No amenities found for the provided IDs: {}", amenityIds);
+                }
+            } else {
+                log.info("No amenity IDs provided or empty list");
+            }
+            
+            property.setAmenities(processedAmenities);
+            log.info("Property amenities set: {}", property.getAmenities().size());
+            
+            // Ensure bidirectional relationship is maintained
+            for (Amenity amenity : processedAmenities) {
+                if (amenity.getProperties() == null) {
+                    amenity.setProperties(new HashSet<>());
+                }
+                amenity.getProperties().add(property);
+            }
+
 
             if (requestDTO.getPricingDetail() != null) {
                 PricingDetail pricingDetail = property.getPricingDetail();
@@ -107,7 +156,7 @@ public class PropertyServiceImpl implements PropertyService {
     @Transactional(readOnly = true)
     public List<PropertyResponseDTO> getAllProperties() {
         log.info("Fetching all active properties");
-        
+
         try {
             return propertyRepository.findAllActiveWithDetails()
                     .stream()
@@ -124,11 +173,11 @@ public class PropertyServiceImpl implements PropertyService {
     @Transactional(readOnly = true)
     public PropertyResponseDTO getPropertyById(Long id) {
         log.info("Fetching property with id: {}", id);
-        
+
         if (id == null || id <= 0) {
             throw new InvalidInputException("Invalid property ID: " + id);
         }
-        
+
         try {
             Property property = getPropertyWithAllDetails(id);
             return propertyMapper.toResponseDTO(property);
@@ -159,6 +208,45 @@ public class PropertyServiceImpl implements PropertyService {
             existingProperty.setLatitude(requestDTO.getLatitude());
             existingProperty.setLongitude(requestDTO.getLongitude());
 
+            // Handle amenity updates
+            if (requestDTO.getAmenityIDs() != null) {
+                Set<Amenity> updatedAmenities = new HashSet<>();
+                Set<Long> amenityIds = requestDTO.getAmenityIDs();
+                
+                if (!amenityIds.isEmpty()) {
+                    List<Amenity> foundAmenities = amenityRepository.findAllById(amenityIds);
+                    if (!foundAmenities.isEmpty()) {
+                        updatedAmenities.addAll(foundAmenities);
+                        
+                        // Log warning for missing amenity IDs
+                        Set<Long> foundIds = foundAmenities.stream()
+                                .map(Amenity::getId)
+                                .collect(Collectors.toSet());
+                        Set<Long> missingIds = amenityIds.stream()
+                                .filter(id -> !foundIds.contains(id))
+                                .collect(Collectors.toSet());
+                        
+                        if (!missingIds.isEmpty()) {
+                            log.warn("Some amenity IDs not found during update: {}", missingIds);
+                        }
+                    }
+                }
+                
+                // Clear existing amenities and set new ones
+                existingProperty.getAmenities().clear();
+                existingProperty.getAmenities().addAll(updatedAmenities);
+                
+                // Ensure bidirectional relationship is maintained
+                for (Amenity amenity : updatedAmenities) {
+                    if (amenity.getProperties() == null) {
+                        amenity.setProperties(new HashSet<>());
+                    }
+                    amenity.getProperties().add(existingProperty);
+                }
+                
+                log.info("Updated property {} with {} amenities", propertyId, updatedAmenities.size());
+            }
+
             if (requestDTO.getPricingDetail() != null) {
                 PricingDetail pricingDetail = existingProperty.getPricingDetail();
                 if (pricingDetail == null) {
@@ -169,23 +257,6 @@ public class PropertyServiceImpl implements PropertyService {
                 pricingDetail.setBasePrice(requestDTO.getPricingDetail().getBasePrice());
                 pricingDetail.setDiscount(requestDTO.getPricingDetail().getDiscount());
                 pricingDetail.setOccasion(requestDTO.getPricingDetail().getOccasion());
-            }
-
-            if (requestDTO.getAmenities() != null) {
-                Set<Amenity> updatedAmenities = new HashSet<>();
-                for (AmenityRequestDTO amenityDTO : requestDTO.getAmenities()) {
-                    Amenity existing = amenityRepository.findByName(amenityDTO.getName()).orElse(null);
-                    if (existing != null) {
-                        updatedAmenities.add(existing);
-                    } else {
-                        Amenity newAmenity = Amenity.builder()
-                                .name(amenityDTO.getName())
-                                .build();
-                        updatedAmenities.add(amenityRepository.save(newAmenity));
-                    }
-                }
-                existingProperty.getAmenities().clear();
-                existingProperty.getAmenities().addAll(updatedAmenities);
             }
 
             List<MultipartFile> newImageFiles = requestDTO.getImages();
@@ -233,11 +304,11 @@ public class PropertyServiceImpl implements PropertyService {
     @Transactional
     public void softDeleteProperty(Long id) {
         log.info("Soft deleting property with id: {}", id);
-        
+
         if (id == null || id <= 0) {
             throw new InvalidInputException("Invalid property ID: " + id);
         }
-        
+
         try {
             Property property = propertyRepository.findActiveById(id)
                     .orElseThrow(() -> new ResourceNotFoundException("Property not found with id: " + id));
@@ -252,24 +323,26 @@ public class PropertyServiceImpl implements PropertyService {
         }
     }
 
-    @Override
-    @Transactional
-    public PropertyResponseDTO updatePropertyStatus(Long id, PropertyStatusUpdateDTO dto) {
-        String status = dto.getStatus();
 
-        if (!"Yes".equalsIgnoreCase(status) && !"No".equalsIgnoreCase(status)) {
-            throw new InvalidInputException("Status must be either 'Yes' or 'No'");
+    @Override
+    public PropertyResponseDTO updatePropertyStatus(Long propertyId, PropertyStatusUpdateDTO request) {
+        Property property = propertyRepository.findById(propertyId)
+                .orElseThrow(() -> new ResourceNotFoundException("Property not found"));
+
+        if (!request.getIsActive() && (request.getInactiveReason() == null || request.getInactiveReason().isBlank())) {
+            throw new IllegalArgumentException("Reason is required when setting property to inactive");
         }
 
-        Property property = propertyRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Property not found with id: " + id));
+        property.setIsActive(request.getIsActive());
+        property.setInactiveReason(request.getIsActive() ? null : request.getInactiveReason());
 
-        property.setStatus(status);
-        property.setIsActive("Yes".equalsIgnoreCase(status)); // sync Boolean flag
+        Property savedProperty = propertyRepository.save(property);
 
-        Property saved = propertyRepository.save(property);
-        return propertyMapper.toResponseDTO(saved);
+        return propertyMapper.toResponseDTO(savedProperty);
     }
+
+
+
 
     private Property getPropertyWithAllDetails(Long propertyId) {
         log.info("Fetching property with details for id: {}", propertyId);
@@ -356,6 +429,29 @@ public class PropertyServiceImpl implements PropertyService {
         
         if (requestDTO.getFullAddress() == null || requestDTO.getFullAddress().trim().isEmpty()) {
             throw new InvalidInputException("Full address is required");
+        }
+        
+        // Validate amenity IDs if provided
+        if (requestDTO.getAmenityIDs() != null && !requestDTO.getAmenityIDs().isEmpty()) {
+            validateAmenityIds(requestDTO.getAmenityIDs());
+        }
+    }
+    
+    private void validateAmenityIds(Set<Long> amenityIds) {
+        if (amenityIds == null || amenityIds.isEmpty()) {
+            return;
+        }
+        
+        Set<Long> invalidIds = amenityIds.stream()
+                .filter(id -> id == null || id <= 0)
+                .collect(Collectors.toSet());
+        
+        if (!invalidIds.isEmpty()) {
+            throw new InvalidInputException("Invalid amenity IDs found: " + invalidIds);
+        }
+        boolean isValid = amenityService.validateAmenityIds(amenityIds);
+        if (!isValid) {
+            throw new InvalidInputException("Some amenity IDs do not exist in the database");
         }
     }
 }

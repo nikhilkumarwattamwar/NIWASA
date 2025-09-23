@@ -1,12 +1,11 @@
 package com.niwasa.auth.util;
 
 import com.niwasa.auth.service.OktaSecretsInitService;
-import io.jsonwebtoken.*;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
-import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
 
 import java.nio.charset.StandardCharsets;
@@ -19,22 +18,12 @@ public class JwtUtil {
     @Autowired
     private OktaSecretsInitService oktaSecretsInitService;
 
-//    @Value("${jwt.secret}")
-    private String jwtSecret;
-
     @Value("${jwt.expiration}")
     private long expirationMs;
-
-
-    @PostConstruct
-    public void init() {
-        String jwtSecret = oktaSecretsInitService.getJwtSecret();
-    }
 
     private Key getSigningKey() {
         return Keys.hmacShaKeyFor(oktaSecretsInitService.getJwtSecret().getBytes(StandardCharsets.UTF_8));
     }
-
 
     public String generateToken(String email, String role) {
         return Jwts.builder()
@@ -46,25 +35,4 @@ public class JwtUtil {
                 .compact();
     }
 
-
-    public String extractUsername(String token) {
-        return Jwts.parserBuilder()
-                .setSigningKey(getSigningKey())
-                .build()
-                .parseClaimsJws(token)
-                .getBody()
-                .getSubject();
-    }
-
-    public boolean isValid(String token) {
-        try {
-            Jwts.parserBuilder()
-                    .setSigningKey(getSigningKey())
-                    .build()
-                    .parseClaimsJws(token);
-            return true;
-        } catch (JwtException e) {
-            return false;
-        }
-    }
 }

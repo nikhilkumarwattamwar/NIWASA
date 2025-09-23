@@ -14,8 +14,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -24,46 +22,6 @@ public class PricingDetailServiceImpl implements PricingDetailService {
     private final PricingDetailRepository pricingRepository;
     private final PropertyRepository propertyRepository;
     private final PricingDetailMapper pricingMapper;
-    @Override
-    public void savePricingDetail(Property property, PricingDetailRequestDTO pricingDTO) {
-        PricingDetail pricing = PricingDetail.builder()
-                .basePrice(pricingDTO.getBasePrice())
-                .currency(pricingDTO.getCurrency())
-                .discount(pricingDTO.getDiscount())
-                .occasion(pricingDTO.getOccasion())
-                .property(property)
-                .build();
-
-        pricingRepository.save(pricing);
-    }
-
-    @Override
-    public void updatePricingDetail(Property property, PricingDetailRequestDTO pricingDTO) {
-        Optional<PricingDetail> existingOpt = pricingRepository.findByPropertyId(property.getId());
-        PricingDetail pricing = existingOpt.orElse(
-                PricingDetail.builder().property(property).build()
-        );
-
-        pricing.setBasePrice(pricingDTO.getBasePrice());
-        pricing.setCurrency(pricingDTO.getCurrency());
-        pricing.setDiscount(pricingDTO.getDiscount());
-        pricing.setOccasion(pricingDTO.getOccasion());
-
-        pricingRepository.save(pricing);
-    }
-
-    @Override
-    public PricingDetailResponseDTO getPricingDetail(Long propertyId) {
-        return pricingRepository.findByPropertyId(propertyId)
-                .map(p -> PricingDetailResponseDTO.builder()
-                        .id(p.getId())
-                        .basePrice(p.getBasePrice())
-                        .currency(p.getCurrency())
-                        .discount(p.getDiscount())
-                        .occasion(p.getOccasion())
-                        .build())
-                .orElseThrow(() -> new RuntimeException("Pricing details not found"));
-    }
 
     @Override
     @Transactional

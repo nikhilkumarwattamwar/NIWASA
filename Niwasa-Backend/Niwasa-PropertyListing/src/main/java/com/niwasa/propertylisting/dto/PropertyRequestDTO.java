@@ -1,9 +1,10 @@
 package com.niwasa.propertylisting.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+
 import org.springframework.web.multipart.MultipartFile;
 
 import jakarta.validation.constraints.NotBlank;
@@ -36,16 +37,16 @@ public class PropertyRequestDTO {
     private Double latitude;
     private Double longitude;
 
+    private boolean isActive =true;
+
+    private String inactiveReason;
+
     private List<PropertyImageRequestDTO> image;
     private List<MultipartFile> images;
 
     private PricingDetailRequestDTO pricingDetail;
 
-    //private Set<Long> amenityIDs;
-
-    private List<AmenityRequestDTO> amenities;
-    //private Set<AmenityRequestDTO> amenities;
-
+    private Set<Long> amenityIDs;
 
     private List<AvailabilityRequestDTO> availabilityList;
 }

@@ -2,16 +2,25 @@ package com.niwasa.propertylisting.service;
 
 import com.niwasa.propertylisting.dto.AmenityRequestDTO;
 import com.niwasa.propertylisting.dto.AmenityResponseDTO;
+import com.niwasa.propertylisting.dto.AmenityWithIconDTO;
 
 import java.util.List;
+import java.util.Set;
 
 public interface AmenityService {
-    //List<AmenityResponseDTO> addAmenity(List<AmenityRequestDTO> request );
 
+    AmenityResponseDTO createAmenity(AmenityRequestDTO requestDTO);
 
-    List<AmenityResponseDTO> addAmenities(Long propertyId, List<AmenityRequestDTO> request);
-    List<AmenityResponseDTO> getAmenitiesByPropertyId(Long propertyId);
-    AmenityResponseDTO updateAmenity(Long propertyId, Long amenityId, AmenityRequestDTO requestDTO);
-    void deleteAmenity(Long propertyId, Long amenityId);
+    AmenityResponseDTO getAmenityById(Long id);
+
+    AmenityWithIconDTO getAmenityWithIconById(Long id);
+
+    List<AmenityResponseDTO> getAllAmenities();
+
+    AmenityResponseDTO updateAmenity(Long id, AmenityRequestDTO requestDTO);
+
+    void deleteAmenity(Long id);
+
+    boolean validateAmenityIds(Set<Long> ids);
 }
 

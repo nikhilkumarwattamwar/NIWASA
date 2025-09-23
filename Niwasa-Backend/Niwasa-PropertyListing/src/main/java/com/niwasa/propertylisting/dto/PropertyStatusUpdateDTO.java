@@ -1,16 +1,17 @@
 package com.niwasa.propertylisting.dto;
 
-import jakarta.validation.constraints.NotBlank;
-import lombok.*;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class PropertyStatusUpdateDTO {
-    @NotBlank(message = "Status must be either 'Yes' or 'No'")
-    private String status; // Accepts "Yes" or "No"
 
-    private String statusMessage; // Optional explanation when inactive
+    private Boolean isActive;
+
+    private String inactiveReason;
 }
-

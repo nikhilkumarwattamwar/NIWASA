@@ -31,8 +31,4 @@ public class RefreshTokenService {
         redisTemplate.delete(refreshToken);
     }
 
-    public void deleteAllTokensForEmail(String email) {
-
-
-    }
 }

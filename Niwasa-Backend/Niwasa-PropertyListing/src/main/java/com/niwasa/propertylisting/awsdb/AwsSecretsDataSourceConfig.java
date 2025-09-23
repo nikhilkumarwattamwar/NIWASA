@@ -6,8 +6,10 @@ import com.zaxxer.hikari.HikariDataSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.secretsmanager.SecretsManagerClient;
 import software.amazon.awssdk.services.secretsmanager.model.GetSecretValueRequest;
@@ -16,6 +18,8 @@ import software.amazon.awssdk.services.secretsmanager.model.GetSecretValueRespon
 import javax.sql.DataSource;
 
 @Configuration
+@ConditionalOnProperty(name = "aws.secretsmanager.enabled", havingValue = "true")
+@Profile("!local")
 public class AwsSecretsDataSourceConfig {
 
     private static final Logger log = LoggerFactory.getLogger(AwsSecretsDataSourceConfig.class);
@@ -33,8 +37,8 @@ public class AwsSecretsDataSourceConfig {
     @Bean
     public DataSource dataSource() {
         log.info("Creating DataSource bean using AWS Secrets Manager...");
-        log.info("Secret ID from config: {}", secretId);
-        log.info("Region from config: {}", region);
+        log.info("Secret ID: {}", secretId);
+        log.info("Region: {}", region);
 
         if (secretId == null || region == null || jdbcUrl == null) {
             throw new IllegalStateException("AWS secretId, region, or JDBC URL not configured.");
@@ -42,7 +46,7 @@ public class AwsSecretsDataSourceConfig {
 
         try {
             String secretJson = getSecretFromAWS(secretId, region);
-            log.info("Fetched secret: {}", secretJson);
+            log.info("Successfully retrieved secret from AWS Secrets Manager");
 
             JsonNode jsonNode = objectMapper.readTree(secretJson);
 
@@ -54,12 +58,12 @@ public class AwsSecretsDataSourceConfig {
             dataSource.setUsername(username);
             dataSource.setPassword(password);
 
-            log.info("DataSource bean created successfully using AWS secrets.");
+            log.info("DataSource bean created successfully using AWS secrets");
             return dataSource;
 
         } catch (Exception e) {
             log.error("Failed to fetch DB secrets from AWS Secrets Manager", e);
-            throw new RuntimeException(e);
+            throw new RuntimeException("Failed to create DataSource with AWS secrets", e);
         }
     }
 
@@ -77,5 +81,6 @@ public class AwsSecretsDataSourceConfig {
         }
     }
 }
+
 
 

@@ -1,13 +1,17 @@
 package com.niwasa.propertylisting.mapper;
 
+import com.niwasa.propertylisting.dto.PropertyAmenityDTO;
 import com.niwasa.propertylisting.dto.PropertyFullResponseDTO;
 import com.niwasa.propertylisting.dto.PropertyRequestDTO;
 import com.niwasa.propertylisting.dto.PropertyResponseDTO;
+import com.niwasa.propertylisting.entity.Amenity;
 import com.niwasa.propertylisting.entity.Property;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-import org.mapstruct.MappingTarget;
+import org.mapstruct.Named;
 
+import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Mapper(componentModel = "spring", uses = {
@@ -20,7 +24,7 @@ public interface PropertyMapper {
 
     @Mapping(source = "pricingDetail", target = "pricingDetail")
     @Mapping(source = "availabilityList", target = "availability")
-    @Mapping(source = "amenities", target = "amenities")
+    @Mapping(source = "amenities", target = "amenities", qualifiedByName = "amenitiesToPropertyAmenityDTOs")
     @Mapping(source = "images", target = "images")
     PropertyFullResponseDTO toFullResponseDTO(Property property);
 
@@ -28,8 +32,21 @@ public interface PropertyMapper {
 
     @Mapping(source = "images", target = "images")
     @Mapping(source = "pricingDetail", target = "pricingDetail")
-    @Mapping(source = "amenities", target = "amenities")
+    @Mapping(source = "amenities", target = "amenities", qualifiedByName = "amenitiesToPropertyAmenityDTOs")
     @Mapping(source = "availabilityList", target = "availabilityList")
     PropertyResponseDTO toResponseDTO(Property property);
 
+    @Named("amenitiesToPropertyAmenityDTOs")
+    default List<PropertyAmenityDTO> amenitiesToPropertyAmenityDTOs(Set<Amenity> amenities) {
+        if (amenities == null) {
+            return null;
+        }
+        return amenities.stream()
+                .map(amenity -> PropertyAmenityDTO.builder()
+                        .id(amenity.getId())
+                        .name(amenity.getName())
+                        .icon(amenity.getIcon())
+                        .build())
+                .collect(Collectors.toList());
+    }
 }

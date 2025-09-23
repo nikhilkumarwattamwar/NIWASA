@@ -41,14 +41,6 @@ public class AvailabilityServiceImpl implements AvailabilityService {
     }
 
     @Override
-    public void updateAvailability(Property property, List<AvailabilityRequestDTO> availabilityDTOs) {
-        List<Availability> existing = availabilityRepository.findByPropertyId(property.getId());
-        availabilityRepository.deleteAll(existing);
-
-        saveAvailability(property, availabilityDTOs);
-    }
-
-    @Override
     public List<AvailabilityResponseDTO> getAvailabilityForProperty(Long propertyId) {
         return availabilityRepository.findByPropertyId(propertyId).stream()
                 .map(a -> AvailabilityResponseDTO.builder()
@@ -74,16 +66,11 @@ public class AvailabilityServiceImpl implements AvailabilityService {
         Property property = propertyRepository.findActiveById(propertyId)
                 .orElseThrow(() -> new ResourceNotFoundException("Property not found or inactive with id: " + propertyId));
 
-        // Delete existing availability
         availabilityRepository.deleteByPropertyId(propertyId);
-
-        // Convert DTOs to entities and set property reference
         List<Availability> availabilityList = availabilityMapper.toEntityList(availabilityDTOs)
                 .stream()
                 .peek(av -> av.setProperty(property))
                 .toList();
-
-        // Save
         List<Availability> savedList = availabilityRepository.saveAll(availabilityList);
         return availabilityMapper.toDTOList(savedList);
     }

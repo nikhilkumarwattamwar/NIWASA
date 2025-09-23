@@ -16,7 +16,7 @@ public class PropertyFullResponseDTO {
     private Double latitude;
     private Double longitude;
 
-    private List<AmenityResponseDTO> amenities;
+    private List<PropertyAmenityDTO> amenities;
     private List<PropertyImageResponseDTO> images;
     private PricingDetailResponseDTO pricingDetail;
     private List<AvailabilityResponseDTO> availability;

@@ -20,8 +20,8 @@ import java.time.LocalDate;
 public class AvailabilityRequestDTO {
 
     @NotNull(message = "Available date is required")
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) // required for form data
-    @JsonFormat(pattern = "yyyy-MM-dd")             // useful for JSON as well
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    @JsonFormat(pattern = "yyyy-MM-dd")
     
     private LocalDate availableDate;
     

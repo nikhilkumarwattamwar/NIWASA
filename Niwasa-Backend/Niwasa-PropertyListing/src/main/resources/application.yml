@@ -1,15 +1,28 @@
 server:
-  port: 8082
+  port: 8090
 
 spring:
   application:
     name: property-listing-service
 
+
+#  profiles:
+#    active: local
+
+
+#eureka:
+#  client:
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka/   # Eureka server URL
+#  instance:
+#    prefer-ip-address: true
+
+
   datasource:
     url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/niwasa_propertyinfo_db}
     driver-class-name: org.postgresql.Driver
-    username: ${db-username}
-    password: ${db-password}
+    username: ${db-username:postgres}
+    password: ${db-password:1234}
     hikari:
       maximum-pool-size: 20
       minimum-idle: 5
@@ -42,10 +55,9 @@ spring:
 
   cloud:
     discovery:
-      enabled: true
-
-  config:
-    import: optional:configserver:http://localhost:8888
+      enabled: false
+    config:
+      enabled: false
 
   security:
     enabled: false
@@ -58,15 +70,18 @@ spring:
     exclude:
       - com.okta.spring.boot.oauth.OktaOAuth2ResourceServerAutoConfiguration
 
+# AWS Secrets Manager Configuration
 aws:
   secretsmanager:
-    db-secret-id: arn:aws:secretsmanager:ap-south-1:216728953895:secret:niwasa/propertylistingservice/db--xkHkn8
-    region: ap-south-1
+    enabled: ${AWS_SECRETS_ENABLED:false}
+    db-secret-id: ${AWS_DB_SECRET_ID:}
+    region: ${AWS_REGION:}
 
+# Logging Configuration
 logging:
   level:
     root: INFO
-    com.niwasa: DEBUG
+    com.niwasa: INFO
     org.springframework.web: INFO
     org.hibernate.SQL: WARN
     org.hibernate.type.descriptor.sql.BasicBinder: WARN
@@ -78,6 +93,7 @@ logging:
     max-size: 100MB
     max-history: 30
 
+# Management Endpoints
 management:
   endpoints:
     web:
@@ -90,28 +106,40 @@ management:
     env:
       enabled: true
 
-feign:
-  client:
-    config:
-      default:
-        loggerLevel: basic
-        connectTimeout: 5000
-        readTimeout: 5000
-        retryer: com.netflix.feign.Retryer.Default
-
 ---
-
+# Local Development Profile
 spring:
   config:
     activate:
       on-profile: local
 
-  security:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/niwasa_propertyinfo_db
+    username: postgres
+    password: 1234
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 20000
+      idle-timeout: 300000
+      max-lifetime: 900000
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+
+  autoconfigure:
+    exclude:
+      - com.okta.spring.boot.oauth.OktaOAuth2ResourceServerAutoConfiguration
+      - com.niwasa.propertylisting.awsdb.AwsSecretsDataSourceConfig
+
+# Disable AWS Secrets Manager for local profile
+aws:
+  secretsmanager:
     enabled: false
-    oauth2:
-      resourceserver:
-        jwt:
-          enabled: false
 
 logging:
   level:
@@ -120,3 +148,46 @@ logging:
     org.springframework.web: DEBUG
     org.hibernate.SQL: DEBUG
     org.hibernate.type.descriptor.sql.BasicBinder: DEBUG
+
+---
+# AWS Production Profile
+spring:
+  config:
+    activate:
+      on-profile: aws
+
+  datasource:
+    username: ${db-username}
+    password: ${db-password}
+    hikari:
+      maximum-pool-size: 50
+      minimum-idle: 10
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      pool-name: ProductionHikariCP
+
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        use_sql_comments: false
+
+  autoconfigure:
+    exclude:
+      - com.okta.spring.boot.oauth.OktaOAuth2ResourceServerAutoConfiguration
+
+# Enable AWS Secrets Manager for AWS profile
+aws:
+  secretsmanager:
+    enabled: true
+
+logging:
+  level:
+    root: WARN
+    com.niwasa: INFO
+    org.springframework.web: WARN
+    org.hibernate.SQL: WARN
+    org.hibernate.type.descriptor.sql.BasicBinder: WARN
+    com.niwasa.propertylisting.awsdb: INFO
