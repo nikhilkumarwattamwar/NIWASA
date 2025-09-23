@@ -23,8 +23,8 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll()
-                        //.requestMatchers("/users").permitAll()
-                      //  .requestMatchers("/ytr").hasAnyRole("USER","ADMINISTRATOR")
+                        .requestMatchers("/users").permitAll()
+                        .requestMatchers("/ytr").hasAnyRole("USER","ADMINISTRATOR")
                         .anyRequest().authenticated()
                 )
                 .oauth2Login(oauth2 -> oauth2

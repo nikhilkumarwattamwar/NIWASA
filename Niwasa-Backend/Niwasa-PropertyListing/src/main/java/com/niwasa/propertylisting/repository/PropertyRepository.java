@@ -14,17 +14,8 @@ import java.util.Optional;
 @Repository
 public interface PropertyRepository extends JpaRepository<Property, Long> {
 
-    @Query("SELECT p FROM Property p WHERE p.isDeleted = false")
-    List<Property> findAllActive();
-
     @Query("SELECT p FROM Property p WHERE p.id = :id AND p.isDeleted = false")
     Optional<Property> findActiveById(@Param("id") Long id);
-
-    @Query("SELECT DISTINCT p FROM Property p " +
-           "LEFT JOIN FETCH p.pricingDetail " +
-           "LEFT JOIN FETCH p.amenities " +
-           "WHERE p.id = :id AND p.isDeleted = false")
-    Optional<Property> findActiveByIdWithDetails(@Param("id") Long id);
 
     @Query("SELECT DISTINCT p FROM Property p " +
            "LEFT JOIN FETCH p.pricingDetail " +
@@ -42,13 +33,9 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
            "WHERE p.id = :id AND p.isDeleted = false")
     Optional<Property> findActiveByIdWithAvailability(@Param("id") Long id);
 
-    /**
-     * Comprehensive query to fetch property with all child entities
-     * This avoids the "multiple bags" issue by using separate queries
-     */
     @Query("SELECT DISTINCT p FROM Property p " +
            "LEFT JOIN FETCH p.pricingDetail " +
-           "LEFT JOIN FETCH p.amenities " +
+           "LEFT JOIN FETCH p.amenities a " +
            "WHERE p.id = :id AND p.isDeleted = false")
     Optional<Property> findActiveByIdWithPricingAndAmenities(@Param("id") Long id);
 

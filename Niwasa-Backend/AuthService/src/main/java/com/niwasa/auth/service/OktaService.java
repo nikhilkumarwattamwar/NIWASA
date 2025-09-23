@@ -15,7 +15,7 @@ public class OktaService {
     private final OktaClient oktaClient;
 
     public String registerUser(SignupRequest request) {
-        //user profile object according to okta
+
         Map<String, Object> profile = Map.of(
                 "firstName", request.getFullName().split(" ")[0],
                 "lastName", request.getFullName().split(" ").length > 1 ? request.getFullName().split(" ")[1] : "User",
@@ -39,6 +39,5 @@ public class OktaService {
         return oktaUserId;
     }
 }
-//We want to create the generic AuthService so i created this seperate class. In this class we can provide any user info this will go
-//this class to okta.
+
 

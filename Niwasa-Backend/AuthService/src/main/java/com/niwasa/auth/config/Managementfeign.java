@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
         url = "http://localhost:8090")
 public interface Managementfeign {
 
-    @PostMapping("/users")  // ensure this is the RBAC endpoint for creating users
+    @PostMapping("/users")
     @PermitAll
     ResponseEntity<UserDTO> createUser(@RequestBody CreateOrUpdateUserDTO createOrUpdateUserDTO);
 

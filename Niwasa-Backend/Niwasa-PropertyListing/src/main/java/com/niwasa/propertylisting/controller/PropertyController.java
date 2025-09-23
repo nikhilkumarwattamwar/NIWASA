@@ -13,7 +13,17 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
@@ -39,7 +49,7 @@ public class PropertyController {
             @RequestParam(value = "longitude", required = false) Double longitude,
             @RequestParam(value = "pricingDetail", required = false) String pricingDetailJson,
             @RequestParam(value = "availabilityList", required = false) String availabilityListJson,
-            @RequestParam(value = "amenities", required = false) String amenitiesJson,
+            @RequestParam(value = "amenityIds", required = false) String amenityIdsJson,
             @RequestParam(value = "images", required = false) List<MultipartFile> images,
             @RequestHeader(value = "X-User-Id", required = false) Long headerHostId
     ) {
@@ -48,19 +58,17 @@ public class PropertyController {
         try {
             PropertyRequestDTO requestDTO = formRequestParser.parseFormData(
                     hostId, title, description, fullAddress, latitude, longitude,
-                    pricingDetailJson, availabilityListJson, amenitiesJson, images
+                    pricingDetailJson, availabilityListJson, amenityIdsJson, images
             );
 
             Long finalHostId = headerHostId != null ? headerHostId : hostId;
             PropertyResponseDTO response = propertyService.createProperty(requestDTO, finalHostId);
             return new ResponseEntity<>(response, HttpStatus.CREATED);
-
         } catch (Exception e) {
             log.error("Failed to create property with form data: {}", e.getMessage(), e);
             throw new RuntimeException("Failed to process form data: " + e.getMessage(), e);
         }
     }
-
 
     @GetMapping("/{id}")
     public ResponseEntity<PropertyResponseDTO> getPropertyById(@PathVariable @NotNull Long id) {
@@ -69,14 +77,12 @@ public class PropertyController {
         return ResponseEntity.ok(response);
     }
 
-
     @GetMapping
     public ResponseEntity<List<PropertyResponseDTO>> getAllProperties() {
         log.info("Fetching all properties");
         List<PropertyResponseDTO> response = propertyService.getAllProperties();
         return ResponseEntity.ok(response);
     }
-
 
     @PutMapping(value = "/update/{propertyId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<PropertyResponseDTO> updateProperty(
@@ -90,13 +96,13 @@ public class PropertyController {
             @RequestParam("longitude") double longitude,
             @RequestParam("pricingDetail") String pricingDetailJson,
             @RequestParam("availabilityList") String availabilityListJson,
-            @RequestParam("amenities") String amenitiesJson,
+            @RequestParam("amenityIds") String amenityIdsJson,
             @RequestParam(value = "images", required = false) List<MultipartFile> images
     ) {
         try {
             PropertyRequestDTO requestDTO = formRequestParser.parseFormData(
                     hostId, title, description, fullAddress, latitude, longitude,
-                    pricingDetailJson, availabilityListJson, amenitiesJson, images
+                    pricingDetailJson, availabilityListJson, amenityIdsJson, images
             );
 
             Long finalHostId = headerHostId != null ? headerHostId : hostId;
@@ -109,8 +115,6 @@ public class PropertyController {
         }
     }
 
-
-
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> softDeleteProperty(@PathVariable @NotNull Long id) {
         log.info("Soft deleting property with id: {}", id);
@@ -118,19 +122,13 @@ public class PropertyController {
         return ResponseEntity.noContent().build();
     }
 
-
-
-    @PatchMapping("/{id}/status")
+    @PatchMapping("/{propertyId}/status")
     public ResponseEntity<PropertyResponseDTO> updateStatus(
-            @PathVariable @NotNull Long id,
+            @PathVariable @NotNull Long propertyId,
             @Validated @RequestBody PropertyStatusUpdateDTO statusUpdateDTO
     ) {
-        log.info("Updating status for property {} to: {}", id, statusUpdateDTO.getStatus());
-        PropertyResponseDTO response = propertyService.updatePropertyStatus(id, statusUpdateDTO);
+        log.info("Updating isActive status for property {} to: {}", propertyId, statusUpdateDTO.getIsActive(), statusUpdateDTO.getInactiveReason());
+        PropertyResponseDTO response = propertyService.updatePropertyStatus(propertyId, statusUpdateDTO);
         return ResponseEntity.ok(response);
     }
-
-
-
-
 }

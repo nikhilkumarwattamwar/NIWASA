@@ -1,7 +1,16 @@
 package com.niwasa.propertylisting.entity;
 
-import com.niwasa.propertylisting.config.ByteArrayConverter;
-import jakarta.persistence.*;
+import com.niwasa.propertylisting.utility.ByteArrayConverter;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Id;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Column;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.JoinColumn;
+import jakarta. persistence. Convert;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;

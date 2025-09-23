@@ -1,55 +1,3 @@
-#server:
-#  port: 9091
-#
-#spring:
-#  application:
-#    name: APIGatewayNiwasaApplication
-#
-##Use Amazon voult  for storing sensetive info
-#  security:
-#    oauth2:
-#      client:
-#        registration:
-#          okta:
-#            client-id: 0oapto9rsy4g0U8YJ5d7   # The code above from this line is registring the app with okta using client id. Identification to Okta.
-#            client-secret: KJ-dMncJDi_UV-16WxfJPAKUrs-lPhgVOarEyyGWi3JZAuMG5j9P8yB_VkxPhnWh  # password betn your app and okta
-#            scope: openid, profile, email
-#            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
-#
-#        provider:               #Auth2 provider config
-#          okta:
-#            issuer-uri: https://dev-74510031.okta.com/oauth2/default
-#
-#  spring:
-#    cloud:
-#      gateway:
-#        server:
-#          webflux:
-#            default-filters:   #Tells about routing for Gateway
-#              - TokenRelay      #Access Token at login received send to other services
-#              - AddResponseHeader=X-Powered-By, ApiGatewayNiwasaApplication  #First one is Header name second is value and we can change both but name must be any valid HTTP header name and value can be anything.
-#            routes:                     #AuthService routes
-#              - id: auth-service
-#                uri: http://localhost:8081
-#                predicates:
-#                  - Path=/api/auth/**
-#              - id: property-listing-service
-#                uri: http://localhost:8082
-#                predicates:
-#                  - Path=/api/properties/**
-#                filters:                              #Only for test purpose
-#                  - RemoveRequestHeader=Authorization
-#okta:
-#  oauth2:
-#    issuer: https://dev-74510031.okta.com/oauth2/default     #issuer
-#    audience: api://default
-#    client-id: 0oapto9rsy4g0U8YJ5d7
-#    client-secret: KJ-dMncJDi_UV-16WxfJPAKUrs-lPhgVOarEyyGWi3JZAuMG5j9P8yB_VkxPhnWh
-#
-#jwt:
-#  secret: bM5pKlz+89LXnksdnjiUNDjieIIJOmmfd546+d=     #This must be similar to Key in AuthService.
-
-
 server:
   port: 9091
 
@@ -62,13 +10,13 @@ spring:
       client:
         registration:
           okta:
-            client-id: ${client-id}           # Fetched from AWS Secrets Manager
-            client-secret: ${client-secret}   # Fetched from AWS Secrets Manager
+            client-id: ${client-id}
+            client-secret: ${client-secret}
             scope: openid, profile, email
-            redirect-uri: ${redirect-uri}     # Fetched from AWS Secrets Manager
+            redirect-uri: ${redirect-uri}
         provider:
           okta:
-            issuer-uri: ${issuer-uri}         # Fetched from AWS Secrets Manager
+            issuer-uri: ${issuer-uri}
 
   spring:
     cloud:

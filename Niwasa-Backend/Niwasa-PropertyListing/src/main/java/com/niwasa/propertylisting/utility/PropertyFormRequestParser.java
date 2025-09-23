@@ -2,7 +2,9 @@ package com.niwasa.propertylisting.utility;
 
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.niwasa.propertylisting.dto.*;
+import com.niwasa.propertylisting.dto.AvailabilityRequestDTO;
+import com.niwasa.propertylisting.dto.PricingDetailRequestDTO;
+import com.niwasa.propertylisting.dto.PropertyRequestDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
@@ -10,7 +12,9 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Component
 @RequiredArgsConstructor
@@ -27,7 +31,7 @@ public class PropertyFormRequestParser {
             Double longitude,
             String pricingDetailJson,
             String availabilityListJson,
-            String amenitiesJson,
+            String amenityIdsJson,
             List<MultipartFile> images
     ) throws IOException {
 
@@ -42,13 +46,16 @@ public class PropertyFormRequestParser {
             availabilityList = objectMapper.readValue(availabilityListJson, type);
         }
 
-        List<AmenityRequestDTO> amenities = new ArrayList<>();
-        if (StringUtils.hasText(amenitiesJson)) {
-            JavaType type = objectMapper.getTypeFactory().constructCollectionType(List.class, AmenityRequestDTO.class);
-            amenities = objectMapper.readValue(amenitiesJson, type);
+        Set<Long> amenityIds = new HashSet<>();
+        if (StringUtils.hasText(amenityIdsJson)) {
+            try {
+                JavaType type = objectMapper.getTypeFactory()
+                        .constructCollectionType(Set.class, Long.class);
+                amenityIds = objectMapper.readValue(amenityIdsJson, type);
+            } catch (Exception e) {
+                throw new IOException("Failed to parse amenity IDs JSON: " + amenityIdsJson, e);
+            }
         }
-
-
         return PropertyRequestDTO.builder()
                 .hostId(hostId)
                 .title(title)
@@ -58,7 +65,7 @@ public class PropertyFormRequestParser {
                 .longitude(longitude)
                 .pricingDetail(pricingDetail)
                 .availabilityList(availabilityList)
-                .amenities(amenities)
+                .amenityIDs(amenityIds)
                 .images(images)
                 .build();
     }

@@ -55,54 +55,5 @@ public class OktaSecretsInitService {
             return response.secretString();
         }
     }
-
-
-
 }
 
-
-    /*private String getSecretFromAWS(String secretId, String region) {
-        SecretsManagerClient client = SecretsManagerClient.builder()
-                .region(Region.of(region))
-                .build();
-
-        GetSecretValueRequest request = GetSecretValueRequest.builder()
-                .secretId(secretId)
-                .build();
-
-        GetSecretValueResponse response = client.getSecretValue(request);
-        return response.secretString();
-    }*/
-
- /* @Value("${aws.secretsmanager.okta-secret-id}")
-    private String oktaSecretId;
-
-    @Value("${aws.secretsmanager.region}")
-    private String awsRegion;
-
-    @Autowired
-    private ConfigurableEnvironment environment;
-
-    private final ObjectMapper objectMapper = new ObjectMapper();
-
-    @PostConstruct
-    public void init() {
-        try {
-            String secretJson = getSecretFromAWS(oktaSecretId, awsRegion);
-            JsonNode jsonNode = objectMapper.readTree(secretJson);
-
-            Map<String, Object> props = new HashMap<>();
-            props.put("spring.security.oauth2.client.registration.okta.client-id", jsonNode.get("client-id").asText());
-            props.put("spring.security.oauth2.client.registration.okta.client-secret", jsonNode.get("client-secret").asText());
-            props.put("spring.security.oauth2.client.registration.okta.redirect-uri", jsonNode.get("redirect-uri").asText());
-            props.put("spring.security.oauth2.client.provider.okta.issuer-uri", jsonNode.get("issuer-uri").asText());
-            props.put("okta.oauth2.audience", jsonNode.get("audience").asText());
-            props.put("jwt.secret", jsonNode.get("jwtsecret").asText());
-
-            environment.getPropertySources().addFirst(new MapPropertySource("okta-secrets", props));
-            System.out.println("Okta secrets loaded");
-
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to fetch Okta secrets", e);
-        }
-    }*/

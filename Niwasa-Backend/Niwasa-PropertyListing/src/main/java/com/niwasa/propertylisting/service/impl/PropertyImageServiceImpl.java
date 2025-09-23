@@ -1,6 +1,5 @@
 package com.niwasa.propertylisting.service.impl;
 
-import com.niwasa.propertylisting.dto.PropertyImageRequestDTO;
 import com.niwasa.propertylisting.dto.PropertyImageResponseDTO;
 import com.niwasa.propertylisting.entity.Property;
 import com.niwasa.propertylisting.entity.PropertyImage;
@@ -53,46 +52,6 @@ public class PropertyImageServiceImpl implements PropertyImageService {
         }
 
         return savedImageIds;
-    }
-
-    @Override
-    public List<Long> saveBase64Images(Long propertyId, List<PropertyImageRequestDTO> imageRequests) {
-        Property property = propertyRepository.findById(propertyId)
-                .orElseThrow(() -> new ResourceNotFoundException("Property not found with ID: " + propertyId));
-
-        List<Long> savedImageIds = new ArrayList<>();
-
-        for (PropertyImageRequestDTO imageRequest : imageRequests) {
-            try {
-                if (imageRequest.getBase64Image() != null && !imageRequest.getBase64Image().isEmpty()) {
-                    byte[] imageData = Base64.getDecoder().decode(imageRequest.getBase64Image());
-
-                    PropertyImage image = PropertyImage.builder()
-                            .imageData(imageData)
-                            .property(property)
-                            .build();
-
-                    PropertyImage savedImage = imageRepository.save(image);
-                    savedImageIds.add(savedImage.getId());
-                }
-            } catch (IllegalArgumentException e) {
-                log.error("Failed to decode base64 image for propertyId: {}", propertyId, e);
-                throw new RuntimeException("Invalid base64 image data");
-            }
-        }
-
-        return savedImageIds;
-    }
-
-    @Override
-    public void updateImages(Long propertyId, List<MultipartFile> newImages) {
-        Property property = propertyRepository.findById(propertyId)
-                .orElseThrow(() -> new ResourceNotFoundException("Property not found with ID: " + propertyId));
-
-        List<PropertyImage> existingImages = imageRepository.findByPropertyId(propertyId);
-        imageRepository.deleteAll(existingImages);
-
-        saveImages(propertyId, newImages);
     }
 
     @Override

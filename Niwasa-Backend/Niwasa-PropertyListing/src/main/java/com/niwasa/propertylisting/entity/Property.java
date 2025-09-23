@@ -1,13 +1,33 @@
 package com.niwasa.propertylisting.entity;
 
-import jakarta.persistence.*;
+import com.niwasa.propertylisting.utility.BooleanToYesNoConverter;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 
 @Entity
 @Getter
@@ -34,11 +54,12 @@ public class Property {
 
     private Double longitude;
 
+    @Convert(converter = BooleanToYesNoConverter.class)
     @Column(name = "is_active")
     private Boolean isActive = true;
 
-    @Column(name = "status")
-    private String status = "Yes";
+    @Column(name = "inactive_reason")
+    private String inactiveReason;
 
     @Column(name = "is_deleted")
     private Boolean isDeleted = false;
@@ -49,9 +70,9 @@ public class Property {
     @OneToOne(mappedBy = "property", cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true)
     private PricingDetail pricingDetail;
 
-    @ManyToMany(fetch = FetchType.EAGER)
+    @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinTable(
-            name = "property_amenities",
+            name = "property_amenity",
             joinColumns = @JoinColumn(name = "property_id"),
             inverseJoinColumns = @JoinColumn(name = "amenity_id")
     )

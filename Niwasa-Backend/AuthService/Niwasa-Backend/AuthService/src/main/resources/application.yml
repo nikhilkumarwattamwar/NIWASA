@@ -1,0 +1,108 @@
+server:
+  port: 8081
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/niwasa_auth
+    driver-class-name: org.postgresql.Driver
+    username: ${db_username}
+    password: ${db_password}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+  security:
+    oauth2:
+      client:
+        registration:
+          okta:
+            client-id: ${client-id}
+            client-secret: ${client-secret}
+            scope: openid, profile, email
+        provider:
+          okta:
+            issuer-uri: ${okta.oauth2.issuer}
+
+# Okta configuration
+okta:
+  oauth2:
+    issuer: https://dev-74510031.okta.com/oauth2/default
+    client-id: ${client-id}
+    client-secret: ${client-secret}
+    scopes: openid, profile, email
+
+  api:
+    base-url: https://dev-74510031-admin.okta.com
+    token: ${okta-api-token}
+
+jwt:
+  secret: ${jwt-secret}
+  expiration: 86400000
+
+aws:
+  secretsmanager:
+    okta-secret-id: arn:aws:secretsmanager:ap-south-1:216728953895:secret:niwasa/authservice/okta--Wcn81V
+    db-secret-id: arn:aws:secretsmanager:ap-south-1:216728953895:secret:niwasa/authservice/db--9mc6UO
+    region: ap-south-1
+
+
+
+
+
+
+
+#server:
+#  port: 8081
+#
+#spring:
+#  datasource:
+#    url: jdbc:postgresql://localhost:5432/niwasa_auth
+#    username: postgres
+#    password: 1234
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#    show-sql: true
+#    database-platform: org.hibernate.dialect.PostgreSQLDialect
+#
+#  security:
+#    oauth2:
+#      client:
+#        registration:
+#          okta:
+#            client-id: ${okta.oauth2.client-id}
+#            client-secret: ${okta.oauth2.client-secret}
+#            scope: openid, profile, email
+#        provider:
+#          okta:
+#            issuer-uri: ${okta.oauth2.issuer}
+#
+## info for communicate with okta
+#okta:
+#  oauth2:
+#    issuer: https://dev-74510031.okta.com/oauth2/default
+#
+#    client-id: 0oapto9rsy4g0U8YJ5d7
+#    client-secret: KJ-dMncJDi_UV-16WxfJPAKUrs-lPhgVOarEyyGWi3JZAuMG5j9P8yB_VkxPhnWh
+#    scopes: openid, profile, email
+#
+#
+#  api:
+#    base-url: https://dev-74510031-admin.okta.com   #Domain url okata is running
+#    token: 00C3iQhWQqDk5bEZkCZLz1vrpGRmRe3UfMI8aDNgr-  #Token created by me to call okta admin api. Using okta admin api we register our user to okta directly.
+#
+#
+#jwt:
+#  secret: bM5pKlz+89LXnksdnjiUNDjieIIJOmmfd546+d=
+#  expiration: 86400000
+
+#  arn:aws:secretsmanager:ap-south-1:216728953895:secret:niwasa/authservice/okta--Wcn81V

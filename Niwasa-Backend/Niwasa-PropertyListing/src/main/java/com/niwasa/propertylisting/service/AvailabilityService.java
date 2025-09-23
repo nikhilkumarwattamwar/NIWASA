@@ -9,7 +9,6 @@ import java.util.List;
 
 public interface AvailabilityService {
     void saveAvailability(Property property, List<AvailabilityRequestDTO> availabilityDTOs);
-    void updateAvailability(Property property, List<AvailabilityRequestDTO> availabilityDTOs);
     List<AvailabilityResponseDTO> getAvailabilityForProperty(Long propertyId);
     void removeAvailabilityDate(Long propertyId, LocalDate date);
     List<AvailabilityResponseDTO> setAvailability(Long propertyId, List<AvailabilityRequestDTO> availabilityDTOs);
