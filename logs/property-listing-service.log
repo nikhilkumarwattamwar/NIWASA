@@ -1,0 +1,71 @@
+2025-08-19 16:02:26 [main] INFO  c.n.p.PropertyListingServiceApplication - Starting PropertyListingServiceApplication using Java 18.0.2.1 with PID 24564 (C:\Users\Vaibhav Kadam\Downloads\38833FF26BA1D.UnigramPreview_g9c9v27vpyspw!App\Niwasa-Backend\Niwasa-Backend\Niwasa-PropertyListing\target\classes started by Vaibhav Kadam in C:\Users\Vaibhav Kadam\Downloads\38833FF26BA1D.UnigramPreview_g9c9v27vpyspw!App\Niwasa-Backend\Niwasa-Backend)
+2025-08-19 16:02:26 [main] INFO  c.n.p.PropertyListingServiceApplication - No active profile set, falling back to 1 default profile: "default"
+2025-08-19 16:02:26 [main] WARN  c.o.s.b.o.e.OktaEnvironmentPostProcessorApplicationListener - Your Okta Issuer URL is missing. You can copy your domain from the Okta Developer Console. Follow these instructions to find it: https://bit.ly/finding-okta-domain
+To fix this add the `okta.oauth2.issuer` property to your application environments.
+2025-08-19 16:02:28 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-08-19 16:02:29 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 216 ms. Found 5 JPA repository interfaces.
+2025-08-19 16:02:29 [main] INFO  o.s.cloud.context.scope.GenericScope - BeanFactory id=93ed4346-405f-31f2-aea3-c5d246a41ec5
+2025-08-19 16:02:30 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+2025-08-19 16:02:30 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-19 16:02:30 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2025-08-19 16:02:30 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-08-19 16:02:30 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3980 ms
+2025-08-19 16:02:31 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-08-19 16:02:31 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.4.Final
+2025-08-19 16:02:31 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-08-19 16:02:31 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-08-19 16:02:31 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariCP - Starting...
+2025-08-19 16:02:32 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariCP - Added connection org.postgresql.jdbc.PgConnection@7fe87c0e
+2025-08-19 16:02:32 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariCP - Start completed.
+2025-08-19 16:02:32 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-08-19 16:02:34 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-08-19 16:02:34 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-08-19 16:02:35 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-08-19 16:02:36 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-08-19 16:02:36 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@17fd9fbb, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@7a7b6556, org.springframework.security.web.context.SecurityContextHolderFilter@27959c4e, org.springframework.security.web.header.HeaderWriterFilter@467f97e, org.springframework.web.filter.CorsFilter@c04b755, org.springframework.security.web.authentication.logout.LogoutFilter@4d484961, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@66d0d5ee, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@67aedd28, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@6eec092, org.springframework.security.web.access.ExceptionTranslationFilter@21f8693e, org.springframework.security.web.access.intercept.AuthorizationFilter@1a2d8488]
+2025-08-19 16:02:37 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path ''
+2025-08-19 16:02:37 [main] INFO  c.n.p.PropertyListingServiceApplication - Started PropertyListingServiceApplication in 12.393 seconds (process running for 13.516)
+2025-08-19 16:02:37 [main] INFO  c.n.p.PropertyListingServiceApplication - ✅ Application started successfully!
+2025-08-19 16:02:37 [main] INFO  c.n.p.PropertyListingServiceApplication - Active profiles: 
+2025-08-19 16:02:37 [main] INFO  c.n.p.PropertyListingServiceApplication - Default profiles: default
+2025-08-19 16:02:37 [main] INFO  c.n.p.PropertyListingServiceApplication - AWS Secrets Manager enabled: false
+2025-08-19 16:02:37 [main] INFO  c.n.p.PropertyListingServiceApplication - Database URL: jdbc:postgresql://localhost:5432/niwasa_propertyinfo_db
+2025-08-19 16:21:54 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-08-19 16:21:54 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariCP - Shutdown initiated...
+2025-08-19 16:21:54 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariCP - Shutdown completed.
+2025-08-19 16:22:02 [main] INFO  c.n.p.PropertyListingServiceApplication - Starting PropertyListingServiceApplication using Java 18.0.2.1 with PID 29584 (C:\Users\Vaibhav Kadam\Downloads\38833FF26BA1D.UnigramPreview_g9c9v27vpyspw!App\Niwasa-Backend\Niwasa-Backend\Niwasa-PropertyListing\target\classes started by Vaibhav Kadam in C:\Users\Vaibhav Kadam\Downloads\38833FF26BA1D.UnigramPreview_g9c9v27vpyspw!App\Niwasa-Backend\Niwasa-Backend)
+2025-08-19 16:22:02 [main] INFO  c.n.p.PropertyListingServiceApplication - No active profile set, falling back to 1 default profile: "default"
+2025-08-19 16:22:02 [main] WARN  c.o.s.b.o.e.OktaEnvironmentPostProcessorApplicationListener - Your Okta Issuer URL is missing. You can copy your domain from the Okta Developer Console. Follow these instructions to find it: https://bit.ly/finding-okta-domain
+To fix this add the `okta.oauth2.issuer` property to your application environments.
+2025-08-19 16:22:04 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-08-19 16:22:04 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 165 ms. Found 5 JPA repository interfaces.
+2025-08-19 16:22:05 [main] INFO  o.s.cloud.context.scope.GenericScope - BeanFactory id=93ed4346-405f-31f2-aea3-c5d246a41ec5
+2025-08-19 16:22:06 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+2025-08-19 16:22:06 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-19 16:22:06 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2025-08-19 16:22:06 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-08-19 16:22:06 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3782 ms
+2025-08-19 16:22:06 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-08-19 16:22:06 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.4.Final
+2025-08-19 16:22:07 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-08-19 16:22:07 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-08-19 16:22:07 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariCP - Starting...
+2025-08-19 16:22:08 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariCP - Added connection org.postgresql.jdbc.PgConnection@7fe87c0e
+2025-08-19 16:22:08 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariCP - Start completed.
+2025-08-19 16:22:08 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-08-19 16:22:09 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-08-19 16:22:09 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-08-19 16:22:10 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-08-19 16:22:11 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-08-19 16:22:12 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@7d1f906b, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@22fb3dde, org.springframework.security.web.context.SecurityContextHolderFilter@59dae020, org.springframework.security.web.header.HeaderWriterFilter@7ad0d002, org.springframework.web.filter.CorsFilter@38682845, org.springframework.security.web.authentication.logout.LogoutFilter@34b69a14, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@7e49ab66, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@2fad470b, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@72933ccb, org.springframework.security.web.access.ExceptionTranslationFilter@13c0ced1, org.springframework.security.web.access.intercept.AuthorizationFilter@414b785c]
+2025-08-19 16:22:12 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path ''
+2025-08-19 16:22:12 [main] INFO  c.n.p.PropertyListingServiceApplication - Started PropertyListingServiceApplication in 11.563 seconds (process running for 12.475)
+2025-08-19 16:22:12 [main] INFO  c.n.p.PropertyListingServiceApplication - postApplication started successfully!
+2025-08-19 16:22:12 [main] INFO  c.n.p.PropertyListingServiceApplication - Active profiles: 
+2025-08-19 16:22:12 [main] INFO  c.n.p.PropertyListingServiceApplication - Default profiles: default
+2025-08-19 16:22:12 [main] INFO  c.n.p.PropertyListingServiceApplication - AWS Secrets Manager enabled: false
+2025-08-19 16:22:12 [main] INFO  c.n.p.PropertyListingServiceApplication - Database URL: jdbc:postgresql://localhost:5432/niwasa_propertyinfo_db
+2025-08-19 18:15:05 [HikariCP housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariCP - Thread starvation or clock leap detected (housekeeper delta=1h31m56s671ms608µs800ns).
+2025-08-19 22:22:40 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-08-19 22:22:40 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariCP - Shutdown initiated...
+2025-08-19 22:22:40 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariCP - Shutdown completed.
